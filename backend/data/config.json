@@ -1,0 +1,20 @@
+{
+  "companyName": "Stitch Design",
+  "email": "contact@stitchdesign.com",
+  "phone": "+123456789",
+  "address": "123 Stitch Lane, Design City",
+  "taxes": [
+    {
+      "name": "IVA",
+      "rate": 16
+    },
+    {
+      "name": "ISLR",
+      "rate": 30
+    },
+    {
+      "name": "Otros",
+      "rate": 5
+    }
+  ]
+}

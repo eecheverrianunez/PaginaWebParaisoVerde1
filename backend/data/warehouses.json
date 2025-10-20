@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Almacén Principal",
+    "location": "Ciudad Principal"
+  },
+  {
+    "id": 2,
+    "name": "Almacén Secundario",
+    "location": "Ciudad Secundaria"
+  }
+]

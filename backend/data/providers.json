@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Proveedor A",
+    "email": "proveedora@example.com",
+    "phone": "111-222-3333"
+  },
+  {
+    "id": 2,
+    "name": "Proveedor B",
+    "email": "proveedorb@example.com",
+    "phone": "444-555-6666"
+  }
+]

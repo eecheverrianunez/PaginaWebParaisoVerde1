@@ -25,6 +25,8 @@
                         "border-dark": "#374151",
                         "success-light": "#10b981",
                         "success-dark": "#34d399",
+                        "warning-light": "#f59e0b",
+                        "warning-dark": "#fbbf24",
                     },
                     fontFamily: {
                         "display": ["Inter", "sans-serif"]
@@ -63,58 +65,13 @@
 </nav>
 </div>
 </header>
-<main class="flex-grow overflow-y-auto px-4 pt-4 pb-20 space-y-3">
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
-<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">task_alt</span>
-</div>
-<div class="flex-grow">
-<p class="font-semibold text-content-light dark:text-content-dark">Preparar informe de ventas</p>
-<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-15</p>
-</div>
-<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
-</div>
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
-<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">task_alt</span>
-</div>
-<div class="flex-grow">
-<p class="font-semibold text-content-light dark:text-content-dark">Revisar contratos con proveedores</p>
-<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-10</p>
-</div>
-<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
-</div>
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
-<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">task_alt</span>
-</div>
-<div class="flex-grow">
-<p class="font-semibold text-content-light dark:text-content-dark">Organizar reunión con marketing</p>
-<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-20</p>
-</div>
-<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
-</div>
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
-<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">task_alt</span>
-</div>
-<div class="flex-grow">
-<p class="font-semibold text-content-light dark:text-content-dark">Actualizar base de datos</p>
-<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-25</p>
-</div>
-<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
-</div>
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
-<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">task_alt</span>
-</div>
-<div class="flex-grow">
-<p class="font-semibold text-content-light dark:text-content-dark">Planificar estrategia de expansión</p>
-<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-30</p>
-</div>
-<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
-</div>
+<main id="tasks-container" class="flex-grow overflow-y-auto px-4 pt-4 pb-20 space-y-3">
 </main>
+<div class="fixed bottom-24 right-4">
+    <button id="add-task-button" class="bg-primary text-white rounded-full p-4 shadow-lg">
+        <span class="material-symbols-outlined">add</span>
+    </button>
+</div>
 <footer class="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-border-light dark:border-border-dark">
 <div class="flex justify-around items-center px-2 py-1">
 <a class="flex flex-col items-center justify-center gap-1 p-2 text-subtle-light dark:text-subtle-dark" href="#">
@@ -141,5 +98,101 @@
 <div class="bg-black h-8 w-32 rounded-full mx-auto mt-2 mb-1"></div>
 </footer>
 </div>
+<!-- Add Task Modal -->
+<div id="add-task-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+    <div class="bg-white dark:bg-background-dark rounded-lg p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">Agregar Tarea</h2>
+        <form id="add-task-form">
+            <div class="mb-4">
+                <label for="task-title" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Título</label>
+                <input type="text" id="task-title" name="task-title" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark" required>
+            </div>
+            <div class="mb-4">
+                <label for="task-status" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Estado</label>
+                <select id="task-status" name="task-status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark">
+                    <option value="pending">Pendiente</option>
+                    <option value="in-progress">En Progreso</option>
+                    <option value="completed">Completada</option>
+                </select>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="cancel-button" class="mr-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:bg-background-light dark:text-foreground-light dark:border-subtle-light">Cancelar</button>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-primary border border-transparent rounded-md shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tasksContainer = document.getElementById('tasks-container');
+        const addTaskButton = document.getElementById('add-task-button');
+        const addTaskModal = document.getElementById('add-task-modal');
+        const addTaskForm = document.getElementById('add-task-form');
+        const cancelButton = document.getElementById('cancel-button');
+
+        const statusColors = {
+            pending: 'bg-gray-500',
+            'in-progress': 'bg-warning-light dark:bg-warning-dark',
+            completed: 'bg-success-light dark:bg-success-dark'
+        };
+
+        const fetchTasks = () => {
+            fetch('http://localhost:3000/api/tasks')
+                .then(response => response.json())
+                .then(data => {
+                    tasksContainer.innerHTML = '';
+                    data.forEach(task => {
+                        const taskElement = document.createElement('div');
+                        taskElement.classList.add('flex', 'items-center', 'gap-4', 'bg-white', 'dark:bg-background-dark', 'p-4', 'rounded-lg', 'shadow-sm');
+                        taskElement.innerHTML = `
+                            <div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">task_alt</span>
+                            </div>
+                            <div class="flex-grow">
+                                <p class="font-semibold text-content-light dark:text-content-dark">${task.title}</p>
+                            </div>
+                            <div class="size-3 rounded-full ${statusColors[task.status]}"></div>
+                        `;
+                        tasksContainer.appendChild(taskElement);
+                    });
+                });
+        };
+
+        addTaskButton.addEventListener('click', () => {
+            addTaskModal.classList.remove('hidden');
+        });
+
+        cancelButton.addEventListener('click', () => {
+            addTaskModal.classList.add('hidden');
+        });
+
+        addTaskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newTask = {
+                title: document.getElementById('task-title').value,
+                status: document.getElementById('task-status').value
+            };
+
+            fetch('http://localhost:3000/api/tasks', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newTask)
+            })
+            .then(response => {
+                if (response.ok) {
+                    addTaskModal.classList.add('hidden');
+                    addTaskForm.reset();
+                    fetchTasks();
+                } else {
+                    alert('Error adding task.');
+                }
+            });
+        });
+
+        fetchTasks();
+    });
+</script>
 </body></html>

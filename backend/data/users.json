@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@example.com",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "name": "Vendedor",
+    "email": "vendedor@example.com",
+    "role": "vendedor"
+  },
+  {
+    "id": 3,
+    "name": "Gestor de Inventario",
+    "email": "inventario@example.com",
+    "role": "inventario"
+  }
+]
