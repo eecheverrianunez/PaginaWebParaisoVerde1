@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ventas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "text-light": "#101922",
+                        "text-dark": "#f6f7f8",
+                        "subtext-light": "#4c739a",
+                        "subtext-dark": "#a0b3c6",
+                        "border-light": "#e7edf3",
+                        "border-dark": "#2a3b4c"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="flex flex-col h-screen justify-between">
+<header class="sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm z-10">
+<div class="flex items-center justify-between p-4">
+<button class="p-2">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold">Ventas</h1>
+<div class="w-10"></div>
+</div>
+<div class="border-b border-border-light dark:border-border-dark px-4">
+<nav class="flex -mb-px">
+<a class="flex-1 text-center py-3 border-b-2 border-primary text-primary text-sm font-semibold" href="#">Productos</a>
+<a class="flex-1 text-center py-3 border-b-2 border-transparent text-subtext-light dark:text-subtext-dark hover:text-primary dark:hover:text-primary text-sm font-semibold" href="#">Servicios</a>
+</nav>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto">
+<div class="p-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtext-light dark:text-subtext-dark">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-2 focus:ring-primary focus:border-primary placeholder-subtext-light dark:placeholder-subtext-dark" placeholder="Buscar producto" type="text"/>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-primary/10 dark:hover:bg-primary/20 cursor-pointer">
+<img alt="Laptop Pro 15" class="w-14 h-14 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJn-bVXMRhmUAlDp2HTHA1Da91sN5sBt-_u_eJTx9ytelS0vUJfiJm1QQB9ma1cJ5gZa1Brl0YwqCVWwsuINKxaChLPPGUg4rMXtX_lau_AOKIn5hrQuoOhsCFHupAzCQH8ZQzrfTfzUI0qxlVxo0jYlY-5OMTH3pRZe6Rj1OZKKpMUcjbXC382_ZjQJpGpXIQKGjgJTMjmfy_21TUspTK0XFlSTCr9nsDr_hYIzH6SgwfUdMgE1-PadCb2jjVyzL6Y87S6rI6L_g"/>
+<div class="flex-1">
+<p class="font-semibold text-text-light dark:text-text-dark">Laptop Pro 15"</p>
+<p class="text-sm text-subtext-light dark:text-subtext-dark">10 unidades disponibles</p>
+</div>
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-primary/10 dark:hover:bg-primary/20 cursor-pointer">
+<img alt="Monitor 27" class="w-14 h-14 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABdZVR_1Sr56Waky0UK2930ZX79ucyoLi3JUw6ot7X3dD379gt7kjA26c_C4OTBWwwi3ckUYq_OQaYb7I3EQQ6Xo54hM7-dDGG98CYHQ2NMRSXvlcw0oiDRbjG1uf6Gq-n-w1sEwSVBL0yYSLvPGlazE-4UoG68Fjuv9yqH08T6L0wA4CzdLshcrIVFsFcwrSOnYdyqa905g1T0C1dT5oTZy5C_8xOAESkplQvm_fq_BR2YvdKx3WNHY-3YwFv-IgjOyLb_I3W9DE"/>
+<div class="flex-1">
+<p class="font-semibold text-text-light dark:text-text-dark">Monitor 27"</p>
+<p class="text-sm text-subtext-light dark:text-subtext-dark">5 unidades disponibles</p>
+</div>
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-primary/10 dark:hover:bg-primary/20 cursor-pointer">
+<img alt="Teclado Mecánico" class="w-14 h-14 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV98nfkY57nbamATje7ha53PEE9u38TWffQtCY3JRyJeZL9VqFxinD-Cm56KCvTwET8D8YKb2iN0x_0I9Tw4yrTzBZv_Idxm6mvpjKlutZnPi8y1cVM3DZtPox_WD2wEWRxPE_eAdyBEI0Ylo1Mj5Tukj6z-OmXzgwDocPU3cQDbbI48avKbCDNYBbNpRjdhAAnSWh6K3rOKPA5CDzC3qpoPFTfNMzfZhneiUdxEaH8ln36TPQ1gh1KHaelL9h3OcHus05Vwr6UeE"/>
+<div class="flex-1">
+<p class="font-semibold text-text-light dark:text-text-dark">Teclado Mecánico</p>
+<p class="text-sm text-subtext-light dark:text-subtext-dark">20 unidades disponibles</p>
+</div>
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-primary/10 dark:hover:bg-primary/20 cursor-pointer">
+<img alt="Mouse Inalámbrico" class="w-14 h-14 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVASJBOqwVNgsgzYspbtWDLf8yZRBDwt1JW_445rj-p3PM_hbQXtayCGJlUSRtPs9VF5n_5HgKE6bM-w_hTwC3kTv8iyuOglD8yy-oyvQF2Uzkeb1QsMnZ9f_XdUz5fwcjcaK_d9DU1enNt90Tl0LWwosrSwsyszmz2ByEynwuhwvUFNNyhrGm0pFcH-mOz-W9M2YPZ3Pr97mNegsBN6gHiEeA2KCN4abZ1hpI20AvXOx07dI5Aw0JbrWqSaFjn1fzjz1BECZiBa4"/>
+<div class="flex-1">
+<p class="font-semibold text-text-light dark:text-text-dark">Mouse Inalámbrico</p>
+<p class="text-sm text-subtext-light dark:text-subtext-dark">15 unidades disponibles</p>
+</div>
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">chevron_right</span>
+</div>
+</div>
+</main>
+<footer class="bg-background-light dark:bg-background-dark p-4 border-t border-border-light dark:border-border-dark">
+<div class="flex gap-4">
+<button class="flex-1 py-3 px-4 rounded-lg bg-border-light dark:bg-border-dark text-text-light dark:text-text-dark font-bold text-base">Cancelar</button>
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary text-white font-bold text-base">Facturar</button>
+</div>
+</footer>
+</div>
+
+</body></html>

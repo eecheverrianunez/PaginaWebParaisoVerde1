@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Almacenes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "foreground-light": "#0d141b",
+                        "foreground-dark": "#f6f7f8",
+                        "subtle-light": "#e7edf3",
+                        "subtle-dark": "#1a2836",
+                        "muted-light": "#4c739a",
+                        "muted-dark": "#a1b2c3"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark">
+<div class="flex flex-col h-screen">
+<header class="flex items-center p-4 border-b border-subtle-light dark:border-subtle-dark">
+<button class="p-2 rounded-full hover:bg-subtle-light dark:hover:bg-subtle-dark">
+<span class="material-symbols-outlined text-foreground-light dark:text-foreground-dark">arrow_back_ios_new</span>
+</button>
+<h1 class="flex-1 text-lg font-bold text-center">Almacenes</h1>
+<div class="w-10"></div>
+</header>
+<main class="flex-1 overflow-y-auto p-4 space-y-4">
+<h2 class="text-xl font-bold">Mis Almacenes</h2>
+<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén Central</p>
+<p class="text-sm text-muted-light dark:text-muted-dark">Calle Principal, 123</p>
+</div>
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén Secundario</p>
+<p class="text-sm text-muted-light dark:text-muted-dark">Avenida Norte, 456</p>
+</div>
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén de Repuestos</p>
+<p class="text-sm text-muted-light dark:text-muted-dark">Polígono Industrial, 789</p>
+</div>
+<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
+</a>
+</main>
+<footer class="p-4">
+<button class="w-full flex items-center justify-center gap-2 h-14 px-6 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span>Añadir Almacén</span>
+</button>
+</footer>
+</div>
+
+</body></html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clientes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "foreground-light": "#101922",
+                        "foreground-dark": "#f6f7f8",
+                        "subtle-light": "#d1d5db",
+                        "subtle-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="max-w-md mx-auto min-h-screen flex flex-col">
+<header class="flex items-center justify-between p-4 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<button class="text-foreground-light dark:text-foreground-dark p-2 rounded-full hover:bg-subtle-light/50 dark:hover:bg-subtle-dark/50">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-foreground-light dark:text-foreground-dark">Clientes</h1>
+<div class="w-10 h-10"></div>
+</header>
+<main class="flex-grow px-4 pb-24">
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-foreground-light/50 dark:text-foreground-dark/50">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-background-light dark:bg-background-dark border border-subtle-light dark:border-subtle-dark rounded-lg text-foreground-light dark:text-foreground-dark placeholder:text-foreground-light/50 dark:placeholder:text-foreground-dark/50 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="Buscar clientes" type="text"/>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<img alt="Avatar Cliente A" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6u-yy8-Zomkj3fiOlB1UAHlBkA4-e7j8lovSFXtvJGlBwmM2sWsjpZAB219S60WjQ6uyNqmpjjxOC3mbYJgBUja1CZiHTWLXKKp3W4SDhnwLGekX8Qlueh-lZTXNI_WkIfkrH1wBTkA2yM4iMEgdWXJgdihPQP0H1Yhkm0D5eFG1Ab2k-SmQ8TtcWzGECGZTFENyfVcTemxtH5sO2za5NW1e4GfLxko5q_rr5_WNthfTA50e69HgX1-QHdhk99mkWdN7qU6qpuNY"/>
+<div class="flex-grow">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Cliente A</p>
+<p class="text-sm text-foreground-light/70 dark:text-foreground-dark/70">ID: 123456789</p>
+</div>
+<button class="p-2 rounded-full text-foreground-light/60 dark:text-foreground-dark/60 hover:text-foreground-light dark:hover:text-foreground-dark hover:bg-subtle-light/50 dark:hover:bg-subtle-dark/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<img alt="Avatar Cliente B" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtQSSpNZwLFvoEusAbmeOsLOIz7FsGWp73iJCYT8E2hplLTnbp1Nykcs8aw8se45fJZNvZDJbi6tGWrEAD8-18JFFtvq9HMQDc88fVt38UCCI-D4pZQN0wxPX1VxI281SJkxBcJRnmXqgodZWYAhb6-EMZ-SedFYVxEPjuS4bgoQ0W9JXfXyzvZlRpgTweVjOlQV3TkXzk_RWIEwu-ay6FGTEUlejksXy5n1fAPmT1bwfBNWvxBMZBZxVeE2aPRgc9Hl7ihx8_oK8"/>
+<div class="flex-grow">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Cliente B</p>
+<p class="text-sm text-foreground-light/70 dark:text-foreground-dark/70">ID: 987654321</p>
+</div>
+<button class="p-2 rounded-full text-foreground-light/60 dark:text-foreground-dark/60 hover:text-foreground-light dark:hover:text-foreground-dark hover:bg-subtle-light/50 dark:hover:bg-subtle-dark/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<img alt="Avatar Cliente C" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Cgmqn1i_ZVsD2DLxvlBApf3nYHToH-5m2A9NFQlj7TRHuFJcKnkRPlWz_pPABx06dmFqTxSUVhwkA714zSYYOl5QphAiICp-hRRJNXsbKxuwZXS7hqFxqIF5E-QyRrGTorBTvw1HUXOQKkc5c4TqkG2r0ntaepSzF9rvzYAXzXGrrrjHZrsusS856J9nDlKoNU4_FJ4WwilrEBuJDt_Fzy4HRawLJl_x8dZ8pOyZZoO0W70UVGxsDEBYk0RmDvZP68sXL5wPZF0"/>
+<div class="flex-grow">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Cliente C</p>
+<p class="text-sm text-foreground-light/70 dark:text-foreground-dark/70">ID: 112233445</p>
+</div>
+<button class="p-2 rounded-full text-foreground-light/60 dark:text-foreground-dark/60 hover:text-foreground-light dark:hover:text-foreground-dark hover:bg-subtle-light/50 dark:hover:bg-subtle-dark/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<img alt="Avatar Cliente D" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyqbA0OMsLToKPINGQZlO5Ocpbxpptq5503feqMny7LmRq4mW1Wr8otyPpN0XOBfq8H64gdQP-lrmDDU1fQWIUzfQkY67A_N7oIkzvYJ7Pm1W7-aT47MPE2iAxcGizChxT78OlGR95zsv4BRY5wowBnxdz7r8zQRmjWAIOt_1LdweUWdjqVF-5-IUSSG2G8fXTwq7obvnce3q1KTqodNh-we845mE7Iv42OQesameDr1Xnn0dhX4T4i5NwZKvM1sRN1xHsBblWVy4"/>
+<div class="flex-grow">
+<p class="font-semibold text-foreground-light dark:text-foreground-dark">Cliente D</p>
+<p class="text-sm text-foreground-light/70 dark:text-foreground-dark/70">ID: 554433221</p>
+</div>
+<button class="p-2 rounded-full text-foreground-light/60 dark:text-foreground-dark/60 hover:text-foreground-light dark:hover:text-foreground-dark hover:bg-subtle-light/50 dark:hover:bg-subtle-dark/50">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</main>
+<div class="fixed bottom-4 right-1/2 translate-x-1/2 w-full max-w-md px-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span>Agregar Cliente</span>
+</button>
+</div>
+</div>
+
+</body></html>

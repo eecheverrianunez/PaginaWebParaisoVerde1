@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "content-light": "#1f2937",
+                        "content-dark": "#e5e7eb",
+                        "subtle-light": "#6b7280",
+                        "subtle-dark": "#9ca3af",
+                        "border-light": "#e5e7eb",
+                        "border-dark": "#374151",
+                        "success-light": "#10b981",
+                        "success-dark": "#34d399",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex flex-col h-screen justify-between">
+<header>
+<div class="flex items-center p-4 bg-background-light dark:bg-background-dark">
+<button class="p-2 text-content-light dark:text-content-dark">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-content-light dark:text-content-dark text-center flex-grow">Tareas</h1>
+<div class="w-10"></div>
+</div>
+<div class="border-b border-border-light dark:border-border-dark">
+<nav class="flex justify-around px-4">
+<a class="text-primary font-bold py-3 border-b-2 border-primary" href="#">Todas</a>
+<a class="text-subtle-light dark:text-subtle-dark font-medium py-3 border-b-2 border-transparent" href="#">Pendientes</a>
+<a class="text-subtle-light dark:text-subtle-dark font-medium py-3 border-b-2 border-transparent" href="#">Completadas</a>
+</nav>
+</div>
+</header>
+<main class="flex-grow overflow-y-auto px-4 pt-4 pb-20 space-y-3">
+<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
+<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-semibold text-content-light dark:text-content-dark">Preparar informe de ventas</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-15</p>
+</div>
+<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
+<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-semibold text-content-light dark:text-content-dark">Revisar contratos con proveedores</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-10</p>
+</div>
+<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
+<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-semibold text-content-light dark:text-content-dark">Organizar reunión con marketing</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-20</p>
+</div>
+<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
+<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-semibold text-content-light dark:text-content-dark">Actualizar base de datos</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-25</p>
+</div>
+<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-background-dark p-4 rounded-lg shadow-sm">
+<div class="flex-shrink-0 size-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-grow">
+<p class="font-semibold text-content-light dark:text-content-dark">Planificar estrategia de expansión</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">Vence: 2024-07-30</p>
+</div>
+<div class="size-3 rounded-full bg-success-light dark:bg-success-dark"></div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-border-light dark:border-border-dark">
+<div class="flex justify-around items-center px-2 py-1">
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-subtle-light dark:text-subtle-dark" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-xs font-medium">Inicio</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">check_box</span>
+<p class="text-xs font-bold">Tareas</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-subtle-light dark:text-subtle-dark" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-xs font-medium">Usuarios</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-subtle-light dark:text-subtle-dark" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-xs font-medium">Activos</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-subtle-light dark:text-subtle-dark" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-xs font-medium">Informes</p>
+</a>
+</div>
+<div class="bg-black h-8 w-32 rounded-full mx-auto mt-2 mb-1"></div>
+</footer>
+</div>
+
+</body></html>

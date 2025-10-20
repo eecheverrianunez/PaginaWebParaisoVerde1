@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1173d4",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen flex-col">
+<header class="sticky top-0 z-10 bg-background-light dark:bg-background-dark">
+<div class="flex items-center justify-between p-4">
+<div class="w-8"></div>
+<h1 class="flex-1 text-center text-lg font-bold text-gray-900 dark:text-white">Activos</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="px-4 pb-3">
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400"> search </span>
+</div>
+<input class="w-full rounded-lg border-none bg-gray-200 py-3 pl-10 pr-4 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-800 dark:text-white dark:placeholder-gray-400" placeholder="Buscar activos" type="text"/>
+</div>
+</div>
+<div class="px-4 pb-3">
+<div class="flex space-x-2 overflow-x-auto pb-2">
+<button class="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">Todos</button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+              Vehículos
+            </button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+              Equipos
+            </button>
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+              Mobiliario
+            </button>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto">
+<div class="space-y-2 p-4">
+<div class="flex items-center space-x-4 rounded-lg bg-white p-3 shadow-sm dark:bg-gray-800/50">
+<div class="h-16 w-16 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTKmfjROTWAKLlTlsqvmBXNE8copfJ1ZwN8JN0CGKJ38IV_nAknH5M7LucwFEZEY0QdTVwuwfOFfOYtn74-mcjhFeL7li-BrHLDh0nmhnebl1W8kbRYHQEeTSb3lNlMDHZ8dA0WOqs3M4lOCrqo1oWYFskcivJfWb0ZhYvJI2wuobTQUgoYSy7_MyMZdqN6qDSv65xJo4U-fib3zDey8bo6Gu6eZYjWN6bQM9j0z301YLawMDCydu6w562xJFDMLdGcg5tYDcXjOE")'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-900 dark:text-white">Camioneta de reparto</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Vehículo</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500"> chevron_right </span>
+</div>
+<div class="flex items-center space-x-4 rounded-lg bg-white p-3 shadow-sm dark:bg-gray-800/50">
+<div class="h-16 w-16 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjS77DXq1Pp89AcL9gULYoTZGA-ftcxnwQ6VPZpn8naKPx1t-ynQwc_vIXFR4ZsDxQAAhAlrlPkXYpDqb5HRaULEnr8F4SQB2C5D1unTCBLZXbPjjlAyZEr-bv80folVhNZ1CQ67WbZd5MpoRe-3pzb_T9sonx4axWYN0GOGX3y6QPaddZ_egv3vc6vlC10_8MZO0JLcG12e6BbdQFQ4m1Lds9lJiZrzC07KtwCd0kou_1mnNy4Q_nax_wnUqicmodMY1VTw-uSB0")'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-900 dark:text-white">Laptop de diseño</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Equipo</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500"> chevron_right </span>
+</div>
+<div class="flex items-center space-x-4 rounded-lg bg-white p-3 shadow-sm dark:bg-gray-800/50">
+<div class="h-16 w-16 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWxzXgHhUR6_500YPc66usYdPwD6vHg-tp4jdDAvTQD90XYqV_pM1YhI293pXsxPxTm0n3Jf98JQHhxTDZpxrc9jVZyfAGF2wMkrRXAHW5zXUxCqKH79DQvSWAKkKiMpMWekmR6ucNp3HWQ6SbHyuH-OCpwTUW8jLyFHBKleE-VAL2YTljZwzPJKNJPrKcXGZh8QLFCv0dpdBWrYcZs-dN8HBxsDSX1XsV-ZjgSOF7Xo2qmsHU5wICBxEo_IwrwbtKsT4DgQtdFE4")'></div>
+<div class="flex-1">
+<p class="font-semibold text-gray-900 dark:text-white">Escritorio de oficina</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Mobiliario</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500"> chevron_right </span>
+</div>
+</div>
+</main>
+<footer class="sticky bottom-0 border-t border-gray-200 bg-background-light dark:border-gray-800 dark:bg-background-dark">
+<nav class="flex items-center justify-around px-4 pb-3 pt-2">
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined"> home </span>
+<span class="text-xs font-medium">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined"> check_box </span>
+<span class="text-xs font-medium">Tareas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined"> group </span>
+<span class="text-xs font-medium">Usuarios</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1"> inventory_2 </span>
+<span class="text-xs font-medium">Activos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined"> leaderboard </span>
+<span class="text-xs font-medium">Informes</span>
+</a>
+</nav>
+</footer>
+</div>
+
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "content-light": "#1f2937",
+                        "content-dark": "#e5e7eb",
+                        "subtle-light": "#6b7280",
+                        "subtle-dark": "#9ca3af",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1f2937",
+                        "border-light": "#e5e7eb",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between overflow-x-hidden">
+<div>
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center p-4">
+<button class="flex size-10 items-center justify-center rounded-full text-content-light dark:text-content-dark">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="flex-1 text-center text-lg font-bold text-content-light dark:text-content-dark pr-10">Proveedores</h1>
+</div>
+</header>
+<main class="p-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-subtle-light dark:text-subtle-dark">search</span>
+<input class="form-input w-full rounded-lg border-border-light bg-surface-light text-content-light placeholder:text-subtle-light focus:border-primary focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-content-dark dark:placeholder:text-subtle-dark dark:focus:border-primary dark:focus:ring-primary h-14 pl-12 pr-4 text-base" placeholder="Buscar proveedores" value=""/>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex items-center gap-4 rounded-lg bg-surface-light p-3 dark:bg-surface-dark">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-content-light dark:text-content-dark">Proveedor A</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">RIF: J-123456789</p>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full text-subtle-light hover:bg-primary/10 dark:text-subtle-dark dark:hover:bg-primary/20">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-surface-light p-3 dark:bg-surface-dark">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-content-light dark:text-content-dark">Proveedor B</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">RIF: G-987654321</p>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full text-subtle-light hover:bg-primary/10 dark:text-subtle-dark dark:hover:bg-primary/20">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-surface-light p-3 dark:bg-surface-dark">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-content-light dark:text-content-dark">Proveedor C</p>
+<p class="text-sm text-subtle-light dark:text-subtle-dark">RIF: V-112233445</p>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full text-subtle-light hover:bg-primary/10 dark:text-subtle-dark dark:hover:bg-primary/20">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<div class="sticky bottom-0 p-4 bg-gradient-to-t from-background-light to-transparent dark:from-background-dark">
+<button class="flex w-full items-center justify-center gap-2 rounded-full bg-primary h-14 text-white text-base font-bold shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">add</span>
+<span>Agregar Proveedor</span>
+</button>
+</div>
+</div>
+
+</body></html>
