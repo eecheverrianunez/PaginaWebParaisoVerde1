@@ -77,41 +77,129 @@
 <section>
 <div class="flex justify-between items-center mb-4">
 <h2 class="text-xl font-bold">Impuestos</h2>
-<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white">
+<button id="add-tax-button" class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white">
 <span class="material-symbols-outlined">add</span>
 </button>
 </div>
-<div class="divide-y divide-subtle-light dark:divide-subtle-dark rounded-lg overflow-hidden bg-background-light dark:bg-subtle-dark/50">
-<div class="flex items-center justify-between p-4 cursor-pointer hover:bg-subtle-light/50 dark:hover:bg-subtle-dark">
-<div>
-<p class="font-medium">IVA</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">16%</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</div>
-<div class="flex items-center justify-between p-4 cursor-pointer hover:bg-subtle-light/50 dark:hover:bg-subtle-dark">
-<div>
-<p class="font-medium">ISLR</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">30%</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</div>
-<div class="flex items-center justify-between p-4 cursor-pointer hover:bg-subtle-light/50 dark:hover:bg-subtle-dark">
-<div>
-<p class="font-medium">Otros</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">5%</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</div>
+<div id="taxes-container" class="divide-y divide-subtle-light dark:divide-subtle-dark rounded-lg overflow-hidden bg-background-light dark:bg-subtle-dark/50">
 </div>
 </section>
 </main>
 </div>
 <footer class="sticky bottom-0 bg-background-light dark:bg-background-dark p-4 border-t border-subtle-light dark:border-subtle-dark">
-<button class="w-full flex items-center justify-center h-12 px-6 rounded-lg bg-primary text-white font-bold text-base tracking-wide">
+<button id="save-button" class="w-full flex items-center justify-center h-12 px-6 rounded-lg bg-primary text-white font-bold text-base tracking-wide">
                 Guardar cambios
             </button>
 </footer>
 </div>
+<!-- Add Tax Modal -->
+<div id="add-tax-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+    <div class="bg-white dark:bg-background-dark rounded-lg p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">Agregar Impuesto</h2>
+        <form id="add-tax-form">
+            <div class="mb-4">
+                <label for="tax-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</label>
+                <input type="text" id="tax-name" name="tax-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark" required>
+            </div>
+            <div class="mb-4">
+                <label for="tax-rate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Tasa (%)</label>
+                <input type="number" id="tax-rate" name="tax-rate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark" required>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="cancel-tax-button" class="mr-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:bg-background-light dark:text-foreground-light dark:border-subtle-light">Cancelar</button>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-primary border border-transparent rounded-md shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const companyNameInput = document.getElementById('company-name');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const addressInput = document.getElementById('address');
+      const taxesContainer = document.getElementById('taxes-container');
+      const saveButton = document.getElementById('save-button');
+      const addTaxButton = document.getElementById('add-tax-button');
+      const addTaxModal = document.getElementById('add-tax-modal');
+      const addTaxForm = document.getElementById('add-tax-form');
+      const cancelTaxButton = document.getElementById('cancel-tax-button');
 
+      let taxes = [];
+
+      const renderTaxes = () => {
+        taxesContainer.innerHTML = '';
+        taxes.forEach(tax => {
+            const taxElement = document.createElement('div');
+            taxElement.classList.add('flex', 'items-center', 'justify-between', 'p-4', 'cursor-pointer', 'hover:bg-subtle-light/50', 'dark:hover:bg-subtle-dark');
+            taxElement.innerHTML = `
+              <div>
+                <p class="font-medium">${tax.name}</p>
+                <p class="text-sm text-muted-light dark:text-muted-dark">${tax.rate}%</p>
+              </div>
+              <span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
+            `;
+            taxesContainer.appendChild(taxElement);
+          });
+      };
+
+      // Fetch config data from the backend
+      fetch('http://localhost:3000/api/config')
+        .then(response => response.json())
+        .then(data => {
+          companyNameInput.value = data.companyName;
+          emailInput.value = data.email;
+          phoneInput.value = data.phone;
+          addressInput.value = data.address;
+          taxes = data.taxes;
+          renderTaxes();
+        });
+
+      addTaxButton.addEventListener('click', () => {
+        addTaxModal.classList.remove('hidden');
+      });
+
+      cancelTaxButton.addEventListener('click', () => {
+        addTaxModal.classList.add('hidden');
+      });
+
+      addTaxForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newTax = {
+            name: document.getElementById('tax-name').value,
+            rate: parseFloat(document.getElementById('tax-rate').value)
+        };
+        taxes.push(newTax);
+        renderTaxes();
+        addTaxModal.classList.add('hidden');
+        addTaxForm.reset();
+      });
+
+      // Save config data to the backend
+      saveButton.addEventListener('click', () => {
+        const newConfig = {
+          companyName: companyNameInput.value,
+          email: emailInput.value,
+          phone: phoneInput.value,
+          address: addressInput.value,
+          taxes: taxes
+        };
+
+        fetch('http://localhost:3000/api/config', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(newConfig)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert('Configuration saved successfully!');
+            } else {
+                alert('Error saving configuration.');
+            }
+        });
+      });
+    });
+  </script>
 </body></html>

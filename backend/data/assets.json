@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "value": 1200
+  },
+  {
+    "id": 2,
+    "name": "Escritorio",
+    "value": 300
+  },
+  {
+    "id": 3,
+    "name": "Silla de Oficina",
+    "value": 150
+  }
+]

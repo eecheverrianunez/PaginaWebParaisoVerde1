@@ -61,45 +61,106 @@
 <h1 class="flex-1 text-lg font-bold text-center">Almacenes</h1>
 <div class="w-10"></div>
 </header>
-<main class="flex-1 overflow-y-auto p-4 space-y-4">
+<main id="warehouses-container" class="flex-1 overflow-y-auto p-4 space-y-4">
 <h2 class="text-xl font-bold">Mis Almacenes</h2>
-<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
-<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
-</div>
-<div class="flex-1">
-<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén Central</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">Calle Principal, 123</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</a>
-<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
-<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
-</div>
-<div class="flex-1">
-<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén Secundario</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">Avenida Norte, 456</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</a>
-<a class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-subtle-dark shadow-sm hover:shadow-md transition-shadow" href="#">
-<div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
-</div>
-<div class="flex-1">
-<p class="font-semibold text-foreground-light dark:text-foreground-dark">Almacén de Repuestos</p>
-<p class="text-sm text-muted-light dark:text-muted-dark">Polígono Industrial, 789</p>
-</div>
-<span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
-</a>
 </main>
 <footer class="p-4">
-<button class="w-full flex items-center justify-center gap-2 h-14 px-6 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-primary/90 transition-colors">
+<button id="add-warehouse-button" class="w-full flex items-center justify-center gap-2 h-14 px-6 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-primary/90 transition-colors">
 <span class="material-symbols-outlined">add</span>
 <span>Añadir Almacén</span>
 </button>
 </footer>
 </div>
+<!-- Add Warehouse Modal -->
+<div id="add-warehouse-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+    <div class="bg-white dark:bg-background-dark rounded-lg p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">Añadir Almacén</h2>
+        <form id="add-warehouse-form">
+            <div class="mb-4">
+                <label for="warehouse-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</label>
+                <input type="text" id="warehouse-name" name="warehouse-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark" required>
+            </div>
+            <div class="mb-4">
+                <label for="warehouse-location" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Ubicación</label>
+                <input type="text" id="warehouse-location" name="warehouse-location" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-subtle-dark dark:border-subtle-dark" required>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="cancel-button" class="mr-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:bg-background-light dark:text-foreground-light dark:border-subtle-light">Cancelar</button>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-primary border border-transparent rounded-md shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const warehousesContainer = document.getElementById('warehouses-container');
+        const addWarehouseButton = document.getElementById('add-warehouse-button');
+        const addWarehouseModal = document.getElementById('add-warehouse-modal');
+        const addWarehouseForm = document.getElementById('add-warehouse-form');
+        const cancelButton = document.getElementById('cancel-button');
 
+        const fetchWarehouses = () => {
+            fetch('http://localhost:3000/api/warehouses')
+                .then(response => response.json())
+                .then(data => {
+                    // Clear existing warehouses except for the title
+                    const h2 = warehousesContainer.querySelector('h2');
+                    warehousesContainer.innerHTML = '';
+                    warehousesContainer.appendChild(h2);
+
+                    data.forEach(warehouse => {
+                        const warehouseElement = document.createElement('a');
+                        warehouseElement.href = '#';
+                        warehouseElement.classList.add('flex', 'items-center', 'gap-4', 'p-3', 'rounded-lg', 'bg-background-light', 'dark:bg-subtle-dark', 'shadow-sm', 'hover:shadow-md', 'transition-shadow');
+                        warehouseElement.innerHTML = `
+                            <div class="flex items-center justify-center rounded-full bg-subtle-light dark:bg-background-dark size-12">
+                                <span class="material-symbols-outlined text-muted-light dark:text-muted-dark text-3xl">warehouse</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-foreground-light dark:text-foreground-dark">${warehouse.name}</p>
+                                <p class="text-sm text-muted-light dark:text-muted-dark">${warehouse.location}</p>
+                            </div>
+                            <span class="material-symbols-outlined text-muted-light dark:text-muted-dark">chevron_right</span>
+                        `;
+                        warehousesContainer.appendChild(warehouseElement);
+                    });
+                });
+        };
+
+        addWarehouseButton.addEventListener('click', () => {
+            addWarehouseModal.classList.remove('hidden');
+        });
+
+        cancelButton.addEventListener('click', () => {
+            addWarehouseModal.classList.add('hidden');
+        });
+
+        addWarehouseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newWarehouse = {
+                name: document.getElementById('warehouse-name').value,
+                location: document.getElementById('warehouse-location').value
+            };
+
+            fetch('http://localhost:3000/api/warehouses', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newWarehouse)
+            })
+            .then(response => {
+                if (response.ok) {
+                    addWarehouseModal.classList.add('hidden');
+                    addWarehouseForm.reset();
+                    fetchWarehouses();
+                } else {
+                    alert('Error adding warehouse.');
+                }
+            });
+        });
+
+        fetchWarehouses();
+    });
+</script>
 </body></html>
